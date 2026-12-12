@@ -1,3 +1,11 @@
+<a href="https://github.com/blueshed/lightsail">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/blueshed/lightsail/v0.1.0/docs/artwork/lightsail-logo-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/blueshed/lightsail/v0.1.0/docs/artwork/lightsail-logo-light.svg" />
+    <img alt="lightsail" src="https://raw.githubusercontent.com/blueshed/lightsail/v0.1.0/docs/artwork/lightsail-logo-light.svg" width="192" height="54" />
+  </picture>
+</a>
+
 # blank
 
 A blank page on [lightsail](https://github.com/blueshed/lightsail): a store with nothing in it but who's in, and
@@ -34,3 +42,9 @@ shows Claude's way in from there.
 
 What blank is, and how an app grows in it, is lightsail's
 [specification](https://github.com/blueshed/lightsail/blob/main/docs/spec.md).
+
+---
+
+<a href="https://www.blueshed.co.uk"><img alt="blueshed" src="https://www.blueshed.co.uk/static/images/mark.svg" width="48" height="48" /></a>
+
+Made by [blueshed.co.uk](https://www.blueshed.co.uk), under the [MIT licence](LICENSE).
