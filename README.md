@@ -22,9 +22,15 @@ The store is `blank.sqlite`, and the files people keep are in `files/`, here, un
 
 ## On Railway
 
-Deploy it with the template, and it runs with a store of its own on a volume. Production says no link at the
-start: open the service's **Variables** in Railway, copy `ROOT_TOKEN`, and go to
-`https://<its domain>/in/<ROOT_TOKEN>`. The page shows Claude's way in from there.
+[![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/blank-template?referralCode=trvYvZ)
+
+The button makes blank in your own Railway account (a new account starts with a free trial), with a store of its
+own on a volume, and its own secrets. Production says no link at the start: when it is deployed, open the
+service's **Variables** in Railway, copy `ROOT_TOKEN`, and go to `https://<its domain>/in/<ROOT_TOKEN>`. The page
+shows Claude's way in from there.
+
+`railway.md` is the template's overview on Railway; a change to it is sent with
+`railway templates update blank-template --readme-file railway.md`.
 
 What blank is, and how an app grows in it, is lightsail's
 [specification](https://github.com/blueshed/lightsail/blob/main/docs/spec.md).
