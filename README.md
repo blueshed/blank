@@ -1,14 +1,14 @@
-<a href="https://github.com/blueshed/lightsail">
+<a href="https://github.com/blueshed/catboat">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/blueshed/lightsail/v0.1.1/docs/artwork/lightsail-logo-dark.svg" />
-    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/blueshed/lightsail/v0.1.1/docs/artwork/lightsail-logo-light.svg" />
-    <img alt="lightsail" src="https://raw.githubusercontent.com/blueshed/lightsail/v0.1.1/docs/artwork/lightsail-logo-light.svg" width="192" height="54" />
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/blueshed/catboat/v0.2.0/docs/artwork/catboat-logo-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/blueshed/catboat/v0.2.0/docs/artwork/catboat-logo-light.svg" />
+    <img alt="catboat" src="https://raw.githubusercontent.com/blueshed/catboat/v0.2.0/docs/artwork/catboat-logo-light.svg" width="192" height="54" />
   </picture>
 </a>
 
 # blank
 
-A blank page on [lightsail](https://github.com/blueshed/lightsail): a store with nothing in it but who's in, and
+A blank page on [catboat](https://github.com/blueshed/catboat): a store with nothing in it but who's in, and
 a door for an agent. An app grows in it by assemblies, each written by an agent through the door, tried on a copy
 of the store, and made everyone's only when you approve it.
 
@@ -40,8 +40,8 @@ shows Claude's way in from there.
 `railway.md` is the template's overview on Railway; a change to it is sent with
 `railway templates update blank-template --readme-file railway.md`.
 
-What blank is, and how an app grows in it, is lightsail's
-[specification](https://github.com/blueshed/lightsail/blob/main/docs/spec.md).
+What blank is, and how an app grows in it, is catboat's
+[specification](https://github.com/blueshed/catboat/blob/main/docs/spec.md).
 
 ---
 

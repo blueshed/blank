@@ -21,6 +21,6 @@
   },
   "include": [
     "*.ts",
-    "node_modules/lightsail/src/*.d.ts"
+    "node_modules/catboat/src/*.d.ts"
   ]
 }

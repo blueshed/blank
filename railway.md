@@ -1,6 +1,6 @@
 # Deploy and Host blank on Railway
 
-blank is a page with nothing on it yet, made on [lightsail](https://github.com/blueshed/lightsail) (Bun and SQLite). Give Claude its way in, and ask it what it can make: a shopping list, a task board, whatever you need. Each change Claude writes waits on the page for you to try on a copy, and to approve.
+blank is a page with nothing on it yet, made on [catboat](https://github.com/blueshed/catboat) (Bun and SQLite). Give Claude its way in, and ask it what it can make: a shopping list, a task board, whatever you need. Each change Claude writes waits on the page for you to try on a copy, and to approve.
 
 ## About Hosting blank
 
@@ -9,7 +9,7 @@ The template runs one Bun service from [blueshed/blank](https://github.com/blues
 ## Common Use Cases
 
 - A small app for a household or a team, grown by asking Claude for it
-- Trying lightsail, and how an agent changes a running app that a person approves
+- Trying catboat, and how an agent changes a running app that a person approves
 - A starting point to eject into a repo of your own and build on
 
 ## Dependencies for blank Hosting
@@ -19,7 +19,7 @@ The template runs one Bun service from [blueshed/blank](https://github.com/blues
 
 ### Deployment Dependencies
 
-- [lightsail](https://github.com/blueshed/lightsail), at the version the repo pins
+- [catboat](https://github.com/blueshed/catboat), at the version the repo pins
 - [Claude](https://claude.com/claude-code), or another agent that speaks MCP, to make changes
 
 ### Implementation Details
