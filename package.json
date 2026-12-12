@@ -7,7 +7,7 @@
     "start": "NODE_ENV=production bun main.ts"
   },
   "dependencies": {
-    "lightsail": "github:blueshed/lightsail#v0.1.0"
+    "lightsail": "github:blueshed/lightsail#v0.1.1"
   },
   "devDependencies": {
     "@types/bun": "^1.4.5"
