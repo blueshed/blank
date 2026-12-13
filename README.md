@@ -1,8 +1,8 @@
 <a href="https://github.com/blueshed/catboat">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/blueshed/catboat/v0.3.1/docs/artwork/catboat-logo-dark.svg" />
-    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/blueshed/catboat/v0.3.1/docs/artwork/catboat-logo-light.svg" />
-    <img alt="catboat" src="https://raw.githubusercontent.com/blueshed/catboat/v0.3.1/docs/artwork/catboat-logo-light.svg" width="192" height="54" />
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/blueshed/catboat/v0.3.2/docs/artwork/catboat-logo-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/blueshed/catboat/v0.3.2/docs/artwork/catboat-logo-light.svg" />
+    <img alt="catboat" src="https://raw.githubusercontent.com/blueshed/catboat/v0.3.2/docs/artwork/catboat-logo-light.svg" width="192" height="54" />
   </picture>
 </a>
 
@@ -42,6 +42,10 @@ shows Claude's way in from there.
 
 What blank is, and how an app grows in it, is catboat's
 [specification](https://github.com/blueshed/catboat/blob/main/docs/spec.md).
+
+Blank's version is the catboat it is on, and both move together: what each brings is catboat's
+[CHANGELOG](https://github.com/blueshed/catboat/blob/main/CHANGELOG.md). A deploy from the Railway template is told
+when a new one is pushed here, and takes it when its owner applies the update; its store, on its volume, is kept.
 
 ---
 
