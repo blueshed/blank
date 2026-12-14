@@ -5,7 +5,7 @@
     "": {
       "name": "blank",
       "dependencies": {
-        "catboat": "github:blueshed/catboat#v0.3.5",
+        "catboat": "github:blueshed/catboat#v0.3.6",
       },
       "devDependencies": {
         "@types/bun": "^1.4.5",
@@ -19,7 +19,7 @@
 
     "bun-types": ["bun-types@1.4.5", "", { "dependencies": { "@types/node": "*", "undici-types": "*" } }, "sha512-ECHn+9dhL3wv0G6u0+7dQvrnaimXiRDxxerYBmhTaLyJEEuvTPWk2Fye3XIf5Y++JIIiHKfQw4Z7V5D8KuiXbg=="],
 
-    "catboat": ["catboat@github:blueshed/catboat#1d743c5", {}, "blueshed-catboat-1d743c5", "sha512-dGnl6avn3qiG3z82Pyqk3pohZ8DTa1z+bhZvYMcKCj0HCxgSQYtoLpEhKOmg5OPI6YNA1z+ThUiOn8N9C08tUw=="],
+    "catboat": ["catboat@github:blueshed/catboat#33c2518", {}, "blueshed-catboat-33c2518", "sha512-i3mJgIhlXEUVQPCFi4Pxk58a8PoED9i+M7V0Rk7khG9GK0Qfum3CuWzLuiwBK81SaBuChpeZvSwnMA7aSYrNMA=="],
 
     "undici-types": ["undici-types@8.9.0", "", {}, "sha512-KTDyRTYX8sWmKXAikPHHSyc63CRPETMctyjKFupcC6OBLXT3xsN0e9aF7m+mIXutFWpUXuedtowG7iLOzp0kQg=="],
   }
