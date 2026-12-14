@@ -31,6 +31,7 @@ The template runs one Bun service from [blueshed/blank](https://github.com/blues
 | `LINK_KEY`     | `${{secret(32)}}`    | seals the links kept in the store         |
 | `BLANK`        | `/data/blank.sqlite` | the store, on the volume                  |
 | `FILES`        | `/data/files`        | the files people keep, on the volume      |
+| `TRAIL`        | _(unset)_            | set `1` to record writes in the audit trail |
 | `NODE_ENV`     | `production`         | no default tokens, no link printed        |
 
 ## Why Deploy blank on Railway?
