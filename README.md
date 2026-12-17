@@ -1,8 +1,8 @@
 <a href="https://github.com/blueshed/catboat">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/blueshed/catboat/v0.3.14/docs/artwork/catboat-logo-dark.svg" />
-    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/blueshed/catboat/v0.3.14/docs/artwork/catboat-logo-light.svg" />
-    <img alt="catboat" src="https://raw.githubusercontent.com/blueshed/catboat/v0.3.14/docs/artwork/catboat-logo-light.svg" width="192" height="54" />
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/blueshed/catboat/v0.3.15/docs/artwork/catboat-logo-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/blueshed/catboat/v0.3.15/docs/artwork/catboat-logo-light.svg" />
+    <img alt="catboat" src="https://raw.githubusercontent.com/blueshed/catboat/v0.3.15/docs/artwork/catboat-logo-light.svg" width="192" height="54" />
   </picture>
 </a>
 
