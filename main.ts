@@ -5,11 +5,9 @@ import { dev, ROOT } from "catboat/app";
 import { blank } from "catboat/blank";
 import { folder } from "catboat/files";
 
-const { server, writer } = blank(
-  process.env.BLANK ?? "blank.sqlite",
-  Number(process.env.PORT ?? 3433),
-  undefined,
-  folder(process.env.FILES ?? "files"),
-);
+const { server, writer } = blank(process.env.BLANK ?? "blank.sqlite", {
+  port: Number(process.env.PORT ?? 3433),
+  store: folder(process.env.FILES ?? "files"),
+});
 const at = String(server.url).replace(/\/$/, "");
 console.log(dev ? `${at}/in/${ROOT}\n${at}${writer}` : at);

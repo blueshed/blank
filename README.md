@@ -1,8 +1,8 @@
 <a href="https://github.com/blueshed/catboat">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/blueshed/catboat/v0.3.16/docs/artwork/catboat-logo-dark.svg" />
-    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/blueshed/catboat/v0.3.16/docs/artwork/catboat-logo-light.svg" />
-    <img alt="catboat" src="https://raw.githubusercontent.com/blueshed/catboat/v0.3.16/docs/artwork/catboat-logo-light.svg" width="192" height="54" />
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/blueshed/catboat/v0.4.1/docs/artwork/catboat-logo-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/blueshed/catboat/v0.4.1/docs/artwork/catboat-logo-light.svg" />
+    <img alt="catboat" src="https://raw.githubusercontent.com/blueshed/catboat/v0.4.1/docs/artwork/catboat-logo-light.svg" width="192" height="54" />
   </picture>
 </a>
 
@@ -22,8 +22,8 @@ bun run dev
 
 Open the link it says, to sign in as the first member. The page is blank, but for the command that gives Claude
 its way in: copy it, run it where you run Claude, and ask Claude what it can make here. It says, and asks what you
-want. Each change it writes waits at the top right of the page: **Try** shows it running on a copy of the store,
-and **Approve** makes it everyone's.
+want. Each change it writes waits at the top right of the page: **Preview** shows it running on a copy of the store,
+and **Approve** makes it live.
 
 The store is `blank.sqlite`, and the files people keep are in `files/`, here, unless `.env` says where
 (`.env.example` says each setting).
