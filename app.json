@@ -1,0 +1,24 @@
+{
+  "name": "blank",
+  "options": {
+    "allow-unauthenticated": true,
+    "memory": "512Mi",
+    "cpu": "1",
+    "port": 8080,
+    "http2": false
+  },
+  "build": {
+    "skip": true
+  },
+  "hooks": {
+    "prebuild": {
+      "commands": ["docker build -f gcp/Dockerfile -t \"$IMAGE_URL\" ."]
+    },
+    "precreate": {
+      "commands": ["./gcp/setup.sh precreate"]
+    },
+    "postcreate": {
+      "commands": ["./gcp/setup.sh postcreate"]
+    }
+  }
+}

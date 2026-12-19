@@ -1,8 +1,8 @@
 <a href="https://github.com/blueshed/catboat">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/blueshed/catboat/v0.4.3/docs/artwork/catboat-logo-dark.svg" />
-    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/blueshed/catboat/v0.4.3/docs/artwork/catboat-logo-light.svg" />
-    <img alt="catboat" src="https://raw.githubusercontent.com/blueshed/catboat/v0.4.3/docs/artwork/catboat-logo-light.svg" width="192" height="54" />
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/blueshed/catboat/v0.4.4/docs/artwork/catboat-logo-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/blueshed/catboat/v0.4.4/docs/artwork/catboat-logo-light.svg" />
+    <img alt="catboat" src="https://raw.githubusercontent.com/blueshed/catboat/v0.4.4/docs/artwork/catboat-logo-light.svg" width="192" height="54" />
   </picture>
 </a>
 
@@ -39,6 +39,16 @@ shows Claude's way in from there.
 
 `railway.md` is the template's overview on Railway; a change to it is sent with
 `railway templates update blank-template --readme-file railway.md`.
+
+## On Google Cloud
+
+[![Run on Google Cloud](https://deploy.cloud.run/button.svg)](https://deploy.cloud.run?git_repo=https://github.com/blueshed/blank)
+
+The button opens Google Cloud Shell, asks for a project and region, and deploys blank to Cloud Run backed by a private
+Google Cloud Storage bucket (in-memory SQLite snapshots with lease fencing, plus uploaded files) and its own Secret
+Manager tokens — no static API keys or persistent volume needed. Production says no link at the start: copy
+`blank-root-token` from Secret Manager and go to `https://<its domain>/in/<ROOT_TOKEN>`. See [google.md](google.md)
+for details and optional Google Sign-In (`AUTH=catboat/google`).
 
 What blank is, and how an app grows in it, is catboat's
 [specification](https://github.com/blueshed/catboat/blob/main/docs/spec.md).
