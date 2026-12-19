@@ -1,20 +1,20 @@
 {
   "name": "blank",
-  "version": "0.4.2",
+  "version": "0.4.3",
   "type": "module",
   "license": "MIT",
-  "packageManager": "bun@1.4.5",
+  "packageManager": "bun@1.5.0",
   "engines": {
-    "bun": ">=1.4.5"
+    "bun": ">=1.5.0"
   },
   "scripts": {
     "dev": "bun --watch main.ts",
     "start": "NODE_ENV=production bun main.ts"
   },
   "dependencies": {
-    "catboat": "github:blueshed/catboat#v0.4.2"
+    "catboat": "github:blueshed/catboat#v0.4.3"
   },
   "devDependencies": {
-    "@types/bun": "^1.4.5"
+    "@types/bun": "^1.5"
   }
 }
