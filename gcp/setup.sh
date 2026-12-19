@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Provisions a private GCS bucket, least-privilege runtime service account, URL-safe Secret Manager tokens,
-# and a single-instance Cloud Run service for blueshed/blank. Called by Cloud Run Button (`app.json` hooks)
-# or directly via `GOOGLE_CLOUD_PROJECT=... GOOGLE_CLOUD_REGION=... IMAGE_URL=... ./gcp/setup.sh precreate`.
+# and a single-instance Cloud Run service for blueshed/blank, and opens the signed-in browser page without
+# printing ROOT_TOKEN. Called by `./gcp/deploy.sh`, Cloud Run Button (`app.json` hooks), or directly.
 set -euo pipefail
 
 MODE="${1:-}"
@@ -116,29 +116,73 @@ case "$MODE" in
       --no-use-http2 \
       --set-env-vars="NODE_ENV=production,GCS_BUCKET=${BUCKET}" \
       --set-secrets="ROOT_TOKEN=${SERVICE}-root-token:latest,WRITER_TOKEN=${SERVICE}-writer-token:latest,LINK_KEY=${SERVICE}-link-key:latest" \
-      --startup-probe="httpGet.path=/_ready,httpGet.port=8080,initialDelaySeconds=1,periodSeconds=2,timeoutSeconds=5,failureThreshold=30" \
+      --startup-probe="httpGet.path=/_ready,httpGet.port=8080,initialDelaySeconds=1,periodSeconds=5,timeoutSeconds=4,failureThreshold=12" \
       --liveness-probe="httpGet.path=/_ready,httpGet.port=8080,periodSeconds=15,timeoutSeconds=5,failureThreshold=3" \
       --quiet
     ;;
 
+  open)
+    url="${SERVICE_URL:-$(gcloud run services describe "$SERVICE" \
+      --project="$PROJECT" \
+      --region="$REGION" \
+      --format="value(status.url)" \
+      --quiet)}"
+    if [ -z "$url" ]; then
+      echo "Could not resolve Cloud Run URL for ${SERVICE} in ${PROJECT}/${REGION}" >&2
+      exit 1
+    fi
+    opener=""
+    if [ "$(uname -s)" = "Darwin" ] && command -v open >/dev/null 2>&1; then
+      opener="open"
+    elif { [ -n "${DISPLAY:-}" ] || [ -n "${WAYLAND_DISPLAY:-}" ]; } && command -v xdg-open >/dev/null 2>&1; then
+      opener="xdg-open"
+    elif command -v wslview >/dev/null 2>&1; then
+      opener="wslview"
+    fi
+    if [ -n "$opener" ]; then
+      token="$(gcloud secrets versions access latest --secret="${SERVICE}-root-token" --project="$PROJECT" --quiet)"
+      if [ -z "$token" ]; then
+        echo "Could not read ${SERVICE}-root-token from Secret Manager in ${PROJECT}" >&2
+        exit 1
+      fi
+      if [ "$opener" = "open" ]; then
+        open "${url}/in/${token}"
+      else
+        "$opener" "${url}/in/${token}" >/dev/null 2>&1 &
+      fi
+      unset token
+      echo "Opened ${url} in your browser (signed in as the first member)."
+    else
+      cat <<EOF
+No local browser opener found (headless or Cloud Shell environment).
+To sign in without printing the token into agent logs, run this on your own machine:
+  open "${url}/in/\$(gcloud secrets versions access latest --secret=${SERVICE}-root-token --project=${PROJECT} --quiet)"
+Or open Secret Manager in the Console:
+  https://console.cloud.google.com/security/secret-manager/secret/${SERVICE}-root-token/versions?project=${PROJECT}
+EOF
+    fi
+    ;;
+
   postcreate)
+    url="${SERVICE_URL:-https://<your-service-url>}"
     cat <<EOF
 
 Blank is live on Google Cloud Run (data bucket: gs://${BUCKET}).
 
 Production prints no sign-in link. To sign in as the first member:
-1. Copy the latest value of "${SERVICE}-root-token" from Secret Manager:
-   https://console.cloud.google.com/security/secret-manager/secret/${SERVICE}-root-token/versions?project=${PROJECT}
-   (or run: gcloud secrets versions access latest --secret=${SERVICE}-root-token --project=${PROJECT})
-2. Open:
-   ${SERVICE_URL:-https://<your-service-url>}/in/<ROOT_TOKEN>
+- On your own machine, run:
+    GOOGLE_CLOUD_PROJECT=${PROJECT} GOOGLE_CLOUD_REGION=${REGION} K_SERVICE=${SERVICE} ./gcp/setup.sh open
+- Or open Secret Manager for "${SERVICE}-root-token":
+    https://console.cloud.google.com/security/secret-manager/secret/${SERVICE}-root-token/versions?project=${PROJECT}
+  and go to:
+    ${url}/in/<ROOT_TOKEN>
 
 The page then shows the command that gives Claude its MCP door.
 EOF
     ;;
 
   *)
-    echo "Usage: $0 precreate|postcreate" >&2
+    echo "Usage: $0 precreate|postcreate|open" >&2
     exit 1
     ;;
 esac

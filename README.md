@@ -42,13 +42,17 @@ shows Claude's way in from there.
 
 ## On Google Cloud
 
-[![Run on Google Cloud](https://deploy.cloud.run/button.svg)](https://deploy.cloud.run?git_repo=https://github.com/blueshed/blank)
+Ask your coding agent (with `gcloud` signed in) to deploy `blueshed/blank` to Google Cloud Run, or run one command:
 
-The button opens Google Cloud Shell, asks for a project and region, and deploys blank to Cloud Run backed by a private
-Google Cloud Storage bucket (in-memory SQLite snapshots with lease fencing, plus uploaded files) and its own Secret
-Manager tokens — no static API keys or persistent volume needed. Production says no link at the start: copy
-`blank-root-token` from Secret Manager and go to `https://<its domain>/in/<ROOT_TOKEN>`. See [google.md](google.md)
-for details and optional Google Sign-In (`AUTH=catboat/google`).
+```bash
+./gcp/deploy.sh --project my-blank-app --create-project --region europe-west2
+```
+
+It creates the project, links billing, provisions a private Google Cloud Storage bucket (in-memory SQLite snapshots
+with cooperative revision lease handoff, plus keyless uploaded files), a least-privilege service account, and
+Secret Manager tokens — then builds via Cloud Build, deploys Cloud Run, and opens your browser straight into your
+signed-in blank page (with no tokens printed and no Cloud Console clicks). See [google.md](google.md) for the full
+agent prompt, updates, and optional Google Sign-In (`AUTH=catboat/google`).
 
 What blank is, and how an app grows in it, is catboat's
 [specification](https://github.com/blueshed/catboat/blob/main/docs/spec.md).
