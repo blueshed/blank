@@ -53,6 +53,25 @@ ensure_secret() {
     --quiet >/dev/null
 }
 
+resolve_url() {
+  local urls canonical
+  urls="$(gcloud run services describe "$SERVICE" \
+    --project="$PROJECT" \
+    --region="$REGION" \
+    --format="value(metadata.annotations.'run.googleapis.com/urls')" \
+    --quiet 2>/dev/null || true)"
+  canonical="$(printf '%s' "$urls" | sed -nE 's/.*"([^"]+\.'"$REGION"'\.run\.app)".*/\1/p')"
+  if [ -n "$canonical" ]; then
+    printf '%s' "$canonical"
+    return
+  fi
+  gcloud run services describe "$SERVICE" \
+    --project="$PROJECT" \
+    --region="$REGION" \
+    --format="value(status.url)" \
+    --quiet
+}
+
 case "$MODE" in
   precreate)
     if [ -z "${IMAGE_URL:-}" ]; then
@@ -122,11 +141,7 @@ case "$MODE" in
     ;;
 
   open)
-    url="${SERVICE_URL:-$(gcloud run services describe "$SERVICE" \
-      --project="$PROJECT" \
-      --region="$REGION" \
-      --format="value(status.url)" \
-      --quiet)}"
+    url="${SERVICE_URL:-$(resolve_url)}"
     if [ -z "$url" ]; then
       echo "Could not resolve Cloud Run URL for ${SERVICE} in ${PROJECT}/${REGION}" >&2
       exit 1
@@ -164,7 +179,7 @@ EOF
     ;;
 
   postcreate)
-    url="${SERVICE_URL:-https://<your-service-url>}"
+    url="${SERVICE_URL:-$(resolve_url 2>/dev/null || echo 'https://<your-service-url>')}"
     cat <<EOF
 
 Blank is live on Google Cloud Run (data bucket: gs://${BUCKET}).

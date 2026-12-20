@@ -68,10 +68,34 @@ It rebuilds the container image and rolls out a new Cloud Run revision while kee
 
 ## Optional: Google Sign-In (`AUTH=catboat/google`)
 
-By default, blank deploys in link mode (matching Railway). To switch to Google Sign-In later:
+By default, blank deploys in link mode (matching Railway). `catboat/google` requests only `scope: "openid"` and binds members to Google's opaque account ID (`sub`) — no email addresses are ever entered or stored. You still invite members by name and send them a one-time `/in/<link>`; opening it binds their Google account, retires the link, and lets them sign in directly at `/sign-in` thereafter.
 
-1. Create an OAuth 2.0 Web Client in Google Cloud Console with authorised redirect URI `https://<your-service-url>/auth/google/callback`.
-2. Store the client secret in Secret Manager and update the Cloud Run service with `AUTH=catboat/google`, `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` (and optional `GOOGLE_HD` to restrict to one Workspace domain).
+To enable Google Sign-In on a deployed Cloud Run service:
+
+1. **Configure the OAuth consent screen** at `https://console.cloud.google.com/auth/overview?project=<PROJECT_ID>` (choose **External**; because blank only requests `openid`, clicking **Publish app** requires no Google verification review, or you can add yourself under **Test users** while testing).
+2. **Create an OAuth 2.0 Web Client** at `https://console.cloud.google.com/auth/clients/create?project=<PROJECT_ID>` with application type **Web application** and authorised redirect URI `https://<your-canonical-service-url>/auth/google/callback` (use the deterministic `https://<service>-<project-number>.<region>.run.app` URL printed by Cloud Run).
+3. **Store the client secret in Secret Manager, grant the runtime service account access, and update Cloud Run:**
+
+```bash
+printf '%s' '<GOOGLE_CLIENT_SECRET>' | gcloud secrets create blank-google-client-secret \
+  --project=<PROJECT_ID> --replication-policy=automatic --data-file=- --quiet
+gcloud secrets add-iam-policy-binding blank-google-client-secret \
+  --project=<PROJECT_ID> \
+  --member=serviceAccount:blank-run@<PROJECT_ID>.iam.gserviceaccount.com \
+  --role=roles/secretmanager.secretAccessor --quiet
+gcloud run services update blank \
+  --project=<PROJECT_ID> --region=<REGION> \
+  --update-env-vars="AUTH=catboat/google,GOOGLE_CLIENT_ID=<GOOGLE_CLIENT_ID>" \
+  --update-secrets="GOOGLE_CLIENT_SECRET=blank-google-client-secret:latest" --quiet
+```
+
+*(Add `GOOGLE_HD=example.com` to `--update-env-vars` to restrict sign-ins to a single Google Workspace domain.)*
+
+4. Run `GOOGLE_CLOUD_PROJECT=<PROJECT_ID> GOOGLE_CLOUD_REGION=<REGION> ./gcp/setup.sh open` once to open `/in/<ROOT_TOKEN>` and bind your Google account to Root. Once a store starts in account mode, catboat locks it to account mode so it cannot accidentally fall back to link mode.
+
+## Cost and free tier
+
+Unlike Railway's no-card trial, Google Cloud requires a billing account on file before enabling Cloud Run and Cloud Build. Because Cloud Run scales to zero when idle and GCS has no fixed 0.5 GB volume cap, a small family or team blank deployment typically sits within the free tier or costs pennies per month.
 
 ## Environment variables
 

@@ -158,10 +158,8 @@ if [ "$OPEN_BROWSER" -eq 1 ]; then
   K_SERVICE="$SERVICE" \
     "${SCRIPT_DIR}/setup.sh" open
 else
-  url="$(gcloud run services describe "$SERVICE" --project="$PROJECT" --region="$REGION" --format="value(status.url)" --quiet)"
   GOOGLE_CLOUD_PROJECT="$PROJECT" \
   GOOGLE_CLOUD_REGION="$REGION" \
   K_SERVICE="$SERVICE" \
-  SERVICE_URL="$url" \
     "${SCRIPT_DIR}/setup.sh" postcreate
 fi
