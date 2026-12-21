@@ -1,8 +1,8 @@
 <a href="https://github.com/blueshed/catboat">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/blueshed/catboat/v0.4.4/docs/artwork/catboat-logo-dark.svg" />
-    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/blueshed/catboat/v0.4.4/docs/artwork/catboat-logo-light.svg" />
-    <img alt="catboat" src="https://raw.githubusercontent.com/blueshed/catboat/v0.4.4/docs/artwork/catboat-logo-light.svg" width="192" height="54" />
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/blueshed/catboat/v0.4.5/docs/artwork/catboat-logo-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/blueshed/catboat/v0.4.5/docs/artwork/catboat-logo-light.svg" />
+    <img alt="catboat" src="https://raw.githubusercontent.com/blueshed/catboat/v0.4.5/docs/artwork/catboat-logo-light.svg" width="192" height="54" />
   </picture>
 </a>
 
@@ -117,7 +117,7 @@ agent prompt, updates, and optional Google Sign-In (`AUTH=catboat/google`).
 
 ## On Nibrun
 
-[![Deploy on Nibrun](https://nibrun.com/button.svg)](https://app.nibrun.com/deploy?name=blank&binary=https://github.com/oven-sh/bun/releases/download/bun-v1.5.0/bun-linux-x64-baseline.zip&sha256=95e57eecbe15d4570b0353bad0e9eee33656c8a4e533aee867781adbe2da701d&initial-data=https://github.com/blueshed/catboat/archive/refs/tags/v0.4.4.tar.gz&arg=--smol&arg=./data/catboat-0.4.4/examples/blank/main.ts&env=ROOT_TOKEN&env=NODE_ENV=production&env=BLANK=./data/blank.sqlite&env=FILES=./data/files)
+[![Deploy on Nibrun](https://nibrun.com/button.svg)](https://app.nibrun.com/deploy?name=blank&binary=https://github.com/oven-sh/bun/releases/download/bun-v1.5.0/bun-linux-x64-baseline.zip&sha256=95e57eecbe15d4570b0353bad0e9eee33656c8a4e533aee867781adbe2da701d&initial-data=https://github.com/blueshed/catboat/archive/refs/tags/v0.4.5.tar.gz&arg=--smol&arg=./data/catboat-0.4.5/examples/blank/main.ts&env=ROOT_TOKEN&env=NODE_ENV=production&env=BLANK=./data/blank.sqlite&env=FILES=./data/files)
 
 Try blank for 15 minutes without an account. Sign in to Nibrun to keep it.
 See [Nibrun for coding agents](NIBRUN.md) for the disk, backups and redeployments.
