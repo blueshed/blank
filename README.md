@@ -56,7 +56,7 @@ The store is `blank.sqlite`, and the files people keep are in `files/`, here, un
 Railway generates your secrets and keeps your SQLite store and uploads on a volume.
 [A new account starts with a free trial](https://docs.railway.com/pricing/free-plan).
 
-1. Sign in to Railway and click **Deploy**. Leave all six variables as they are.
+1. Sign in to Railway and click **Deploy**. Leave the variables as they are.
 2. Once the service is running, open **blank → Variables** and copy the value of `ROOT_TOKEN`.
 3. Open the service’s public domain. In the address bar, put `/in/` after the domain, paste the
    token after it and press Enter. This signs you in as the first member.

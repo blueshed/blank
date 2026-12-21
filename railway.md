@@ -10,7 +10,7 @@ sleeps when idle and wakes on the next visit.
 
 ### First sign-in
 
-1. Sign in to Railway and click **Deploy**. Leave all six variables as they are.
+1. Sign in to Railway and click **Deploy**. Leave the variables as they are.
 2. Once the service is running, open **blank → Variables** and copy the value of `ROOT_TOKEN`.
 3. Open the service’s public domain. In the address bar, put `/in/` after the domain, paste the
    token after it and press Enter. This signs you in as the first member.
@@ -43,7 +43,7 @@ menu to invite other people.
 | `LINK_KEY`     | `${{secret(32)}}`    | seals the links kept in the store         |
 | `BLANK`        | `/data/blank.sqlite` | the store, on the volume                  |
 | `FILES`        | `/data/files`        | the files people keep, on the volume      |
-| `TRAIL`        | _(unset)_            | set `1` to record writes in the audit trail |
+| `TRAIL`        | _(unset)_            | optional; set `1` to record writes in the audit trail (not in the template form) |
 | `NODE_ENV`     | `production`         | no default tokens, no link printed        |
 
 ## Why Deploy blank on Railway?
