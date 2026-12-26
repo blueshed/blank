@@ -5,8 +5,9 @@ blank is a page with nothing on it yet, made on [catboat](https://github.com/blu
 ## About Hosting blank
 
 Railway runs [blueshed/blank](https://github.com/blueshed/blank) as one Bun service. It generates your
-secrets and keeps your SQLite store and uploads on a volume at `/data`. On the Free plan the service
-sleeps when idle and wakes on the next visit.
+secrets and keeps your SQLite store and uploads on a volume at `/data`. Compute (per-member cells, formulas and
+sources) is on by default; on the Free plan the service sleeps when idle (pausing timed sources) and wakes on the next
+visit. Copy your store before updating across major/minor releases (a store opened by 0.5.0 cannot go back to 0.4.5).
 
 ### First sign-in
 
@@ -40,7 +41,7 @@ menu to invite other people.
 | -------------- | -------------------- | ----------------------------------------- |
 | `ROOT_TOKEN`   | `${{secret(32)}}`    | the first member's link: `/in/ROOT_TOKEN` |
 | `WRITER_TOKEN` | `${{secret(32)}}`    | the agent's door: `/mcp/WRITER_TOKEN`     |
-| `LINK_KEY`     | `${{secret(32)}}`    | seals the links kept in the store         |
+| `LINK_KEY`     | `${{secret(32)}}`    | seals the links and compute credentials kept in the store |
 | `BLANK`        | `/data/blank.sqlite` | the store, on the volume                  |
 | `FILES`        | `/data/files`        | the files people keep, on the volume      |
 | `TRAIL`        | _(unset)_            | optional; set `1` to record writes in the audit trail (not in the template form) |

@@ -62,12 +62,13 @@ Allow for a short interruption. A redeploy keeps the disk. `--data-folder` only 
 
 The button runs Bun with CatBoat source on the disk. That disk also holds `./data/blank.sqlite`
 and `./data/files`. Changing the button or replacing Bun alone does not upgrade that source.
-For a runtime upgrade, test a separate copy with the intended version and a backup first.
+For a runtime upgrade, export a backup first and test a separate copy (a store opened by 0.5.0 cannot go back to 0.4.5).
+Compute is on by default; timed sources pause while the VM sleeps.
 
 The owner signs in at `/in/<ROOT_TOKEN>`. The empty page gives them a different address for the
 agent, `/mcp/<writer-token>`. Invite other people through the avatar menu. Keep tokens out of public
 URLs, screenshots, commits and logs. Set a separate random `LINK_KEY` before first boot to seal links
-in the store. Keep that key with the app for the life of the store.
+and compute credentials in the store. Keep that key with the app for the life of the store.
 
 Check `/_ready`, then open the bare URL in a fresh browser profile. It should ask for a link.
 Sign in as the owner, connect the writer and call `read_instructions`. Try the

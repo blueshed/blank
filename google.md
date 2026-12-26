@@ -64,7 +64,7 @@ Re-run `./gcp/deploy.sh` against the same project and region (without `--create-
 ./gcp/deploy.sh --project my-blank-app --region europe-west2 --no-open
 ```
 
-It rebuilds the container image and rolls out a new Cloud Run revision while keeping your GCS bucket, service account, and Secret Manager tokens intact. The new revision requests a cooperative `store.lease` handoff from the warm predecessor, loads `store/store.sqlite` from GCS, and open browser tabs reconnect automatically with your store, assemblies, and uploaded files preserved.
+It rebuilds the container image and rolls out a new Cloud Run revision while keeping your GCS bucket, service account, and Secret Manager tokens intact. Copy `store/store.sqlite` before updating across minor releases (a store opened by 0.5.0 cannot go back to 0.4.5). The new revision requests a cooperative `store.lease` handoff from the warm predecessor, loads `store/store.sqlite` from GCS, and open browser tabs reconnect automatically with your store, assemblies, and uploaded files preserved. Compute is on by default; timed sources do not run while Cloud Run is scaled to zero.
 
 ## Optional: Google Sign-In (`AUTH=catboat/google`)
 
@@ -105,7 +105,7 @@ Unlike Railway's no-card trial, Google Cloud requires a billing account on file 
 | `GCS_PREFIX`   | _(unset)_                             | optional object key prefix (lets one bucket host multiple apps)        |
 | `ROOT_TOKEN`   | Secret Manager (`blank-root-token`)   | the first member's link: `/in/<ROOT_TOKEN>`                            |
 | `WRITER_TOKEN` | Secret Manager (`blank-writer-token`) | the agent's door: `/mcp/<WRITER_TOKEN>`                                |
-| `LINK_KEY`     | Secret Manager (`blank-link-key`)     | seals the links kept in the store                                      |
+| `LINK_KEY`     | Secret Manager (`blank-link-key`)     | seals the links and compute credentials kept in the store              |
 | `TRAIL`        | _(unset)_                             | set `1` to record writes in the audit trail                            |
 | `NODE_ENV`     | `production`                          | no default tokens, no link printed                                     |
 
